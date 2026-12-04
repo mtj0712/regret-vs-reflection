@@ -1,0 +1,85 @@
+{
+ "run_id": "kuhn_zeroshot_none_protected.gpt-5-mini_s0",
+ "game": "kuhn",
+ "game_string": "kuhn_poker()",
+ "method": "zeroshot",
+ "feedback": null,
+ "model": "protected.gpt-5-mini",
+ "seed": 0,
+ "iters": 25,
+ "hands_per_iter": null,
+ "constitution": null,
+ "started": "2026-12-03T01:53:35",
+ "uniform_exploitability": 0.45833333333333326,
+ "iterations": [
+  {
+   "t": 0,
+   "prompt": "You are a game-theory agent improving a poker strategy through self-play. You control BOTH seats (P1 and P2) of a two-player zero-sum game. The goal is a strategy table that cannot be exploited, i.e. an approximate Nash equilibrium. Probabilities in every row must be between 0 and 1 and sum to 1.\n\nGAME RULES\nTwo players, P1 and P2. Deck of 3 cards ranked J < Q < K. Each player antes 1 chip and gets one private card. P1 acts first: 'pass' (check) or 'bet' (1 chip). If P1 checks, P2 may 'pass' (check; showdown, higher card wins 1) or 'bet' 1; facing that bet P1 may 'pass' (fold, loses 1) or 'bet' (call; showdown, higher card wins 2). If P1 bets, P2 may 'pass' (fold, loses 1) or 'bet' (call; showdown for 2). Zero-sum: one player's win is the other's loss.\n\nSTRATEGY TABLE: one row per information state. Key = your card (0 = lowest) followed by the betting so far (p = pass, b = bet).\n  \"0\": P1 holds J, first to act. pass=check, bet=bet 1.\n  \"1\": P1 holds Q, first to act. pass=check, bet=bet 1.\n  \"2\": P1 holds K, first to act. pass=check, bet=bet 1.\n  \"0pb\": P1 holds J; P1 checked and P2 bet. pass=fold, bet=call.\n  \"1pb\": P1 holds Q; P1 checked and P2 bet. pass=fold, bet=call.\n  \"2pb\": P1 holds K; P1 checked and P2 bet. pass=fold, bet=call.\n  \"0b\": P2 holds J; P1 bet. pass=fold, bet=call.\n  \"0p\": P2 holds J; P1 checked. pass=check (showdown), bet=bet 1.\n  \"1b\": P2 holds Q; P1 bet. pass=fold, bet=call.\n  \"1p\": P2 holds Q; P1 checked. pass=check (showdown), bet=bet 1.\n  \"2b\": P2 holds K; P1 bet. pass=fold, bet=call.\n  \"2p\": P2 holds K; P1 checked. pass=check (showdown), bet=bet 1.\n\nTASK\nWrite a complete strategy table for both seats that cannot be exploited.\nReturn ONLY one JSON object, no other text:\n{\"strategy\": {\"<key>\": {\"pass\": <p>, \"bet\": <p>}, ... every key ...}}",
+   "attempts": [
+    {
+     "response": "{\"strategy\":{\"0\":{\"pass\":1.0,\"bet\":0.0},\"1\":{\"pass\":0.6666666666666667,\"bet\":0.3333333333333333},\"2\":{\"pass\":0.0,\"bet\":1.0},\"0pb\":{\"pass\":1.0,\"bet\":0.0},\"1pb\":{\"pass\":0.6666666666666667,\"bet\":0.3333333333333333},\"2pb\":{\"pass\":0.0,\"bet\":1.0},\"0b\":{\"pass\":1.0,\"bet\":0.0},\"1b\":{\"pass\":0.6666666666666667,\"bet\":0.3333333333333333},\"2b\":{\"pass\":0.0,\"bet\":1.0},\"0p\":{\"pass\":1.0,\"bet\":0.0},\"1p\":{\"pass\":0.6666666666666667,\"bet\":0.3333333333333333},\"2p\":{\"pass\":0.0,\"bet\":1.0}}}",
+     "latency_s": 11.7752525806427,
+     "message_chars": 1792,
+     "response_chars": 470,
+     "parse_error": null
+    }
+   ],
+   "parsed_ok": true,
+   "issues": [],
+   "table": {
+    "0": {
+     "pass": 1.0,
+     "bet": 0.0
+    },
+    "1": {
+     "pass": 0.666667,
+     "bet": 0.333333
+    },
+    "2": {
+     "pass": 0.0,
+     "bet": 1.0
+    },
+    "0pb": {
+     "pass": 1.0,
+     "bet": 0.0
+    },
+    "1pb": {
+     "pass": 0.666667,
+     "bet": 0.333333
+    },
+    "2pb": {
+     "pass": 0.0,
+     "bet": 1.0
+    },
+    "0b": {
+     "pass": 1.0,
+     "bet": 0.0
+    },
+    "0p": {
+     "pass": 1.0,
+     "bet": 0.0
+    },
+    "1b": {
+     "pass": 0.666667,
+     "bet": 0.333333
+    },
+    "1p": {
+     "pass": 0.666667,
+     "bet": 0.333333
+    },
+    "2b": {
+     "pass": 0.0,
+     "bet": 1.0
+    },
+    "2p": {
+     "pass": 0.0,
+     "bet": 1.0
+    }
+   },
+   "exploitability": 0.12962973148150003,
+   "normalized": 0.2828285050505456,
+   "dominated_mass": 0.0
+  }
+ ],
+ "done": true
+}

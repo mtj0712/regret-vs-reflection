@@ -1,0 +1,10 @@
+server: https://chat-api.tamu.ai/api/
+
+43 models available to this key
+  protected.gpt-5-mini     found
+  protected.gpt-5.2        found
+
+protected.gpt-5-mini     default        OK    4.0s  answer '400'  reasoning tokens: 320
+protected.gpt-5-mini     effort=medium  OK    3.5s  answer '400'  reasoning tokens: 192
+protected.gpt-5.2        default        OK    1.4s  answer '400'  reasoning tokens: 0
+protected.gpt-5.2        effort=medium  OK    4.3s  answer '400'  reasoning tokens: 230
